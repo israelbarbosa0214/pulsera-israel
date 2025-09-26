@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ayuda a Israel de León</title>
+</head>
+<body style="font-family:sans-serif;max-width:600px;margin:2rem auto;padding:1rem;text-align:center;">
+  <h1>Ayuda a Israel de León</h1>
+  <p id="info">Si encontraste a Israel, por favor presiona el botón para compartir tu ubicación con sus padres.</p>
+  <button id="btn" style="padding:.8rem 1.2rem;font-size:1rem;cursor:pointer;">Compartir ubicación por WhatsApp</button>
+
+  <script>
+    const numero = "5215628520970"; // Número de WhatsApp en formato internacional
+    const nombre = "Israel de León";
+
+    document.getElementById("btn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        document.getElementById("info").textContent = "Tu dispositivo no soporta geolocalización.";
+        return;
+      }
+      document.getElementById("info").textContent = "Obteniendo ubicación...";
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+        const mensaje = encodeURIComponent(`Encontré a ${nombre}. Esta es mi ubicación: ${mapsUrl}`);
+        window.location.href = `https://wa.me/${numero}?text=${mensaje}`;
+      }, err => {
+        document.getElementById("info").textContent = "No se pudo obtener la ubicación: " + err.message;
+      });
+    });
+  </script>
+</body>
+</html>
